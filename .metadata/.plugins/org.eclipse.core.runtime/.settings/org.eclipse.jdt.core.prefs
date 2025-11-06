@@ -1,0 +1,14 @@
+eclipse.preferences.version=1
+org.eclipse.jdt.core.classpathVariable.ECLIPSE_HOME=E\:/eclipse-jee-2025-06-R-win32-x86_64/eclipse/
+org.eclipse.jdt.core.classpathVariable.JRE_LIB=C\:/Program Files/Java/jdk-17/lib/jrt-fs.jar
+org.eclipse.jdt.core.classpathVariable.JRE_SRC=C\:/Program Files/Java/jdk-17/lib/src.zip
+org.eclipse.jdt.core.classpathVariable.JRE_SRCROOT=
+org.eclipse.jdt.core.classpathVariable.JUNIT_HOME=E\:/eclipse-jee-2025-06-R-win32-x86_64/eclipse/plugins/org.junit_4.13.2.v20240929-1000.jar
+org.eclipse.jdt.core.classpathVariable.M2_REPO=C\:/Users/ASUS/.m2/repository
+org.eclipse.jdt.core.codeComplete.visibilityCheck=enabled
+org.eclipse.jdt.core.compiler.codegen.targetPlatform=21
+org.eclipse.jdt.core.compiler.compliance=21
+org.eclipse.jdt.core.compiler.release=enabled
+org.eclipse.jdt.core.compiler.source=21
+org.eclipse.jdt.core.userLibrary.spring-jar-file=<?xml version\="1.0" encoding\="UTF-8"?>\r\n<userlibrary systemlibrary\="false" version\="2">\r\n\t<archive path\="E\:/spring-new-jarfiles/commons-logging-1.2.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-beans-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-context-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-core-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-expression-5.3.18.jar"/>\r\n</userlibrary>\r\n
+org.eclipse.jdt.core.userLibrary.spring-jar-files2=<?xml version\="1.0" encoding\="UTF-8"?>\r\n<userlibrary systemlibrary\="false" version\="2">\r\n\t<archive path\="E\:/spring-new-jarfiles/commons-logging-1.2.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-aop-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-beans-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-context-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-core-5.3.18.jar"/>\r\n\t<archive path\="E\:/spring-new-jarfiles/spring-expression-5.3.18.jar"/>\r\n</userlibrary>\r\n

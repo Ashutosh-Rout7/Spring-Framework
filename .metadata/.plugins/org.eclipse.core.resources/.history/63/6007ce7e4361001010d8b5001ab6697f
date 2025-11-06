@@ -1,0 +1,35 @@
+package in.sp.resources;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import in.sp.beans.student;
+
+@Configuration
+public class springconfigfile
+{
+	
+	@Bean("stdobj")
+	public student createstdobj()
+	{
+		student std=new student();
+		
+		std.setName("ashutosh");
+		std.setRollno(101);
+		
+		Map<K, V>
+		
+		
+	
+		  return std;	
+	}
+	
+	
+	  
+	
+
+}

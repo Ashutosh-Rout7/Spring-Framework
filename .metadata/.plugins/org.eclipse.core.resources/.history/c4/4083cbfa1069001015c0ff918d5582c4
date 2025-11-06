@@ -1,0 +1,22 @@
+package in.sp.main;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+public class App
+{
+    public static void main(String[] args) 
+    {
+        DriverManagerDataSource datasource=new DriverManagerDataSource();
+        datasource.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        datasource.setUrl("jdbc:mysql://localhost:3306/spring_jdbc");
+        datasource.setUsername("root");
+        datasource.setPassword("wj28@krhpsalu");
+        
+        //for getting connection object:
+        JdbcTemplate jtemp=new  JdbcTemplate(datasource);
+        
+        System.out.println("success");
+        
+    }
+}

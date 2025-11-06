@@ -1,0 +1,7 @@
+package in.sp.service;
+import in.sp.beans.*;
+public interface studentservice
+{
+	public boolean addstddetailservice(student std);
+
+}

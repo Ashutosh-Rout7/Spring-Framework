@@ -1,0 +1,30 @@
+package in.sp.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.sp.beans.student;
+import in.sp.dao.studentdao;
+//automatic object will create for it,,no mannually we do
+@Service
+public class studentserviceimpl implements studentservice
+{  
+	//inject studentdaoimpl object
+	@Autowired
+	private studentdao stdao;
+	 
+	public void setStdao(studentdao stdao)
+	{
+		this.stdao = stdao;
+	}
+
+
+	@Override
+	public boolean addstddetailservice(student std) 
+	{
+	  boolean status=stdao.addstudentdetailsdao(std);
+		return status;
+	}
+
+}
+

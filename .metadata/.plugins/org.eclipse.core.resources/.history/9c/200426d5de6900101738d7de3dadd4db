@@ -1,0 +1,23 @@
+package in.sp.main;
+
+import java.sql.Connection;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.zaxxer.hikari.HikariDataSource;
+
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main( String[] args ) throws Exception
+    {
+        ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+        HikariDataSource hk=( HikariDataSource) context.getBean("hkobj");
+        
+        Connection con1=hk.getConnection();
+        
+        System.out.println("success");
+    }
+}

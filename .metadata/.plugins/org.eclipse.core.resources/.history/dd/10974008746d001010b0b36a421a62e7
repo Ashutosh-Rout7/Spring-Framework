@@ -1,0 +1,9 @@
+package in.sp.dao;
+
+import in.sp.entity.student;
+
+public interface studentdao 
+{
+	public void searchstudent(int id);
+
+}

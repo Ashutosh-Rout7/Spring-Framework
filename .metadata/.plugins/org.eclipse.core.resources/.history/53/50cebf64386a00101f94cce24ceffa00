@@ -1,0 +1,42 @@
+package in.sp.main;
+import in.sp.service.*;
+import in.sp.beans.*;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	
+    	
+    		student std=new student();
+    		 std.setName("akash");
+    		 std.setEmail("akash@gmail.com");
+    		 std.setPassword("akash123");
+    		 std.setGender("male");
+    		 std.setCity("odisha");
+    	
+    	
+    	
+       ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+       
+    
+         
+       //we need to call service method :
+       
+       studentserviceimpl servimpl= (studentserviceimpl) context.getBean("servobj");
+       boolean status= servimpl.addstddetailservice(std);
+       
+         if(status) {
+        	 System.out.println("success");
+         }
+         else {
+        	 System.out.println("failed");
+         }
+          
+    }
+}

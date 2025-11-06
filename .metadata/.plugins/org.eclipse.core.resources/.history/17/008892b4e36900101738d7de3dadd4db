@@ -1,0 +1,23 @@
+package in.sp.main;
+
+import java.sql.Connection;
+
+import javax.sql.DataSource;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main( String[] args ) throws Exception
+    {
+        ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+        DataSource ds=(DataSource) context.getBean("dsobj");
+        
+        Connection con1=ds.getConnection();
+        
+        System.out.println("success");
+    }
+}

@@ -1,0 +1,78 @@
+package in.sp.main;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.jdbc.core.BatchPreparedStatementSetter;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import in.sp.beans.items;
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main(String[] args)
+    {
+    	items it1=new items();
+    	  it1.setItemid(01);
+    	  it1.setItemname("apple");
+    	  it1.setItemprice(100);
+    	  
+
+      	items it2=new items();
+    	  it2.setItemid(02);
+    	  it2.setItemname("orange");
+    	  it2.setItemprice(150);
+    	
+
+      	items it3=new items();
+    	  it3.setItemid(03);
+    	  it3.setItemname("banana");
+    	  it3.setItemprice(60);
+    	
+    	  List<items> item_list=new ArrayList<items>();
+    	  item_list.add(it1);
+    	  item_list.add(it2);
+    	  item_list.add(it3);
+    	
+       ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+       JdbcTemplate jt=(JdbcTemplate) context.getBean("jtobj");
+       
+       //use positional parameters:
+       String sql_query="insert into items values(?,?,?)";
+      int [] myitems =jt.batchUpdate(sql_query, new BatchPreparedStatementSetter() 
+       {
+		
+		@Override
+		public void setValues(PreparedStatement ps, int i) throws SQLException 
+		{
+               //here item size is 3 so this method executes in three times:(callback method)
+			  items item=item_list.get(i);
+			  
+			  ps.setInt(1,item.getItemid() );
+			  ps.setString(2, item.getItemname());
+			  ps.setInt(3,item.getItemid() );
+			  
+			
+		}
+		
+		@Override
+		public int getBatchSize()
+		{
+			//get items size:
+			return item_list.size(); 
+		}
+	});
+      
+      for(int count:myitems)
+      {
+    	  System.out.println(count+"success");
+    	  
+      }
+    }
+}
+

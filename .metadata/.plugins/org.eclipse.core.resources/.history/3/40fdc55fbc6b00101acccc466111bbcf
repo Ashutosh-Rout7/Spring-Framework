@@ -1,0 +1,35 @@
+package in.sp.main;
+
+import org.hibernate.Session;
+import in.sp.beans.student;
+import in.sp.resources.hibernateutil;
+
+public class App {
+    public static void main(String[] args) {
+
+        Session session = null;
+
+        try {
+            session = hibernateutil.getSessionFactory().openSession();
+
+            // Use correct ID format, e.g., 23 instead of 023 (octal)
+            int studentId = 23; // Replace with the correct ID that exists in your DB
+            student std = session.get(student.class, studentId);
+
+            if (std != null) {
+                System.out.println("Student name: " + std.getStdname());
+                System.out.println("Student college: " + std.getStdcollege());
+                System.out.println("Data retrieved successfully");
+            } else {
+                System.out.println("No student found with ID: " + studentId);
+            }
+
+        } catch (Exception e) {
+            System.out.println("Failed");
+            e.printStackTrace();  // Print stack trace for better debugging
+        } finally {
+            if (session != null) session.close();
+            hibernateutil.getSessionFactory().close();
+        }
+    }
+}

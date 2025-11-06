@@ -1,0 +1,52 @@
+package in.sp.main;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+import in.sp.beans.employee;
+
+public class App 
+{
+    public static void main(String[] args) 
+    {
+        employee emp=new employee();   //empoyee object
+         emp.setEmpid(101);
+         emp.setEmpname("rahul");
+         emp.setEmpdept("java devloper");
+         emp.setEmpcity("odisha");
+         
+         //-----------------------------------------------
+         Configuration cfg=new Configuration();
+          cfg.configure("/in/sp/resources/HibernateUtil.class");
+          
+          SessionFactory scf= cfg.buildSessionFactory();
+          Session ses= scf.openSession();
+          
+          //get the transaction object:
+        Transaction trans=ses.beginTransaction();
+        
+          
+          try 
+          {
+        	  ses.save(emp);
+        	  System.out.println("success");
+        	  trans.commit();
+			
+		   } 
+          catch (Exception e)
+          {
+        	  System.out.println("failed");
+        	  trans.rollback();
+			System.out.println(e);
+		  }
+          finally 
+          {
+			ses.close();
+			scf.close();
+		   }
+          
+         
+    }
+}

@@ -1,0 +1,28 @@
+package in.sp.dao;
+
+import in.sp.entity.student;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+public class studentdaoimpl implements studentdao
+{
+	@PersistenceContext    //no nedd to do manuallly:
+	private EntityManager maneger;
+
+	public void setManeger(EntityManager maneger) 
+	{
+		this.maneger = maneger;
+	}
+
+	@Override
+	public void searchstudent(int id)
+	{
+		//inject the entitymaneger object by using @persistancecontext annotation
+        student std= maneger.find(student.class, id);
+         System.out.println(std.getName());
+         System.out.println(std.getRollno());
+         System.out.println(std.getMarks());
+				
+	}
+
+}

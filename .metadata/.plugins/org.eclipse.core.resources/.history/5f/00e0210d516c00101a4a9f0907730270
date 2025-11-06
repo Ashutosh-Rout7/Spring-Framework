@@ -1,0 +1,26 @@
+package in.sp.main;
+import in.sp.beans.student;
+import in.sp.dao.*;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main(String[] args) 
+    {
+    	student std=new student();
+    	  std.setId(101);
+    	  std.setName("deepak");
+    	  std.setRollno(023);
+    	  std.setCity("bbsr");
+    	
+    	ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+    	studentdaoimpl dao=(studentdaoimpl) context.getBean("daoobj");
+    	  dao.addstddetails(std);
+    	  
+       
+    }
+}

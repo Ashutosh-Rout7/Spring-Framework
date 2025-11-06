@@ -1,0 +1,16 @@
+package in.sp.dao;
+
+import in.sp.beans.student;
+
+public class studentdaoimpl implements studentdao
+{
+
+	@Override
+	public boolean addstddetails(student std) 
+	{
+		//provides database confg here:
+		return false;
+	}
+	
+
+}

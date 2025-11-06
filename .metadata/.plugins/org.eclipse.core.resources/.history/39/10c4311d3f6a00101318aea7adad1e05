@@ -1,0 +1,44 @@
+package in.sp.main;
+import in.sp.service.*;
+import in.sp.beans.*;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import in.sp.resources.*;
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	
+    	//we also create a bean and set the dynamic values:
+    	
+    		student std=new student();
+    		 std.setName("biki");
+    		 std.setEmail("biki@gmail.com");
+    		 std.setPassword("biki123");
+    		 std.setGender("male");
+    		 std.setCity("madras");
+    	
+    	   	
+       ApplicationContext context=new AnnotationConfigApplicationContext(springconfigfile.class);
+       
+    
+         
+       //we need to call service method :
+       
+       studentserviceimpl servimpl= (studentserviceimpl) context.getBean("servobj");
+       boolean status= servimpl.addstddetailservice(std);
+       
+         if(status) 
+         {
+        	 System.out.println("success");
+         }
+         else 
+         {
+        	 System.out.println("failed");
+         }
+          
+    }
+}

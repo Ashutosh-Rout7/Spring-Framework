@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;in.sp.beans.address&apos; to &apos;Address&apos;&#x0D;&#x0A;- Original project: &apos;SPELdemo3spring&apos;&#x0D;&#x0A;- Original element: &apos;in.sp.beans.address&apos;&#x0D;&#x0A;- Renamed element: &apos;in.sp.beans.Address&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;address&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;in.sp.beans{address.java[address" matchStrategy="1" name="Address" qualified="false" references="true" similarDeclarations="false" stamp="1752937499534" textual="false" version="1.0"/>
+</session>

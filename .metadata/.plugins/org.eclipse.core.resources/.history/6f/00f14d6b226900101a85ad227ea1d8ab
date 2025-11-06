@@ -1,0 +1,43 @@
+package in.sp.main;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+    	JdbcTemplate jt=(JdbcTemplate)context.getBean("jtobj");
+    	
+    	 property pt=( property)context.getBean("probj");
+    	  
+        String sql_query="insert into items values(?,?,?)";
+        
+        int count=jt.update(sql_query,pt.getItem_id(),pt.getItem_name(),pt.getItem_price());
+        if(count>0)
+        {
+     	   System.out.println("successfully inserted");
+        } 
+        else
+        {
+     	   System.out.println("failed");
+        }   
+    }
+}
+
+
+/*
+ *  DriverManagerDataSource datasource=new DriverManagerDataSource();
+        datasource.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        datasource.setUrl("jdbc:mysql://localhost:3306/spring_jdbc");
+        datasource.setUsername("root");
+        datasource.setPassword("wj28@krhpsalu");
+        
+        //for getting connection object:
+        JdbcTemplate jtemp=new  JdbcTemplate(datasource);
+        
+ */

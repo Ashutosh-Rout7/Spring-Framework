@@ -1,0 +1,8 @@
+package in.sp.dao;
+import in.sp.beans.*;
+
+public interface studentdao
+{
+	public boolean addstddetails(student std);
+
+}

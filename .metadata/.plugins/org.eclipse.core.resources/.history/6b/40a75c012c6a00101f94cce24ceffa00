@@ -1,0 +1,38 @@
+package in.sp.main;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+
+public class main 
+{
+	 public static void main(String[] args) throws Exception 
+	    {
+	        // Load the MySQL JDBC Driver
+	        Class.forName("com.mysql.cj.jdbc.Driver");
+
+	        // Establish the connection
+	        
+	        Connection con = DriverManager.getConnection(
+	            "jdbc:mysql://localhost:3306/dao_db", 
+	            "root",                              
+	            "wj28@krhpsalu"                      
+	        );
+	        
+	        PreparedStatement ps=con.prepareStatement("insert into register values(?,?,?,?,?)");
+	        
+	            ps.setString(1, "aaa");
+	            ps.setString(2, "aaa@gmail.com");
+	            ps.setString(3, "aaa123");
+	            ps.setString(4, "male");
+	            ps.setString(5, "odisha");
+	            
+	           int count= ps.executeUpdate();
+	           if(count>0) {
+	        	   System.out.println("success");
+	           }
+	           else {
+	        	   System.out.println("failed");
+	           }
+	    }
+}

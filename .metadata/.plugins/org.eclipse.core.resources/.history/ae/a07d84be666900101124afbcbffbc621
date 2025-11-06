@@ -1,0 +1,44 @@
+package in.sp.main;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+
+import in.sp.resources.javaconfigfile;
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	/*Map<String, Object> mp=new HashMap<String, Object>();
+    	  mp.put("key_itemid",102 );
+    	  mp.put("key_item_name","nafkin" );
+    	  mp.put("key_itemprice", 399);
+    	*/
+    	  //using mapsqlparametersource:
+    	  MapSqlParameterSource param=new MapSqlParameterSource();
+    	    param.addValue("key_itemid",205 );
+    	    param.addValue("key_item_name","petocoat" );
+    	    param.addValue("key_itemprice", 499);
+    	  
+    	
+        ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+        
+        NamedParameterJdbcTemplate nmd=(NamedParameterJdbcTemplate)context.getBean("nmdobj");
+          
+        String sql_query="insert into items values(:key_itemid,:key_item_name,:key_itempricey )";
+                
+        int count= nmd.update(sql_query, mp);
+        if(count>0)
+        {
+        	System.out.println("values inserted");
+        }	
+        else {
+        	System.out.println("failed");
+        }
+    }
+}

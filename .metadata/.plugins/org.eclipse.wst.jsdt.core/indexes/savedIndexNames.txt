@@ -1,0 +1,23 @@
+INDEX VERSION 1.4+E:\eclipse-workspace-morning\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+4096363714.index
+872749613.index
+4065583874.index
+2759094111.index
+2091864461.index
+1124215483.index
+4073150463.index
+1052067922.index
+2766964935.index
+3999782418.index
+2515972696.index
+4022871453.index
+246898678.index
+1739536523.index
+2872554320.index
+2853556304.index
+379646706.index
+2858520462.index
+3277309899.index
+2354306268.index
+194127867.index
+1688838524.index

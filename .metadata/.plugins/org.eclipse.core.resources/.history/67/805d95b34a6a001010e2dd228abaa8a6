@@ -1,0 +1,34 @@
+package in.sp.main;
+
+import in.sp.dao.studentdao;
+import in.sp.dao.studentdaoimpl;
+import in.sp.beans.*;
+
+public class main 
+{
+	 public static void main(String[] args) 
+	    {
+		 
+		 student st=new student();
+		  st.setName("rahul");
+		  st.setEmail("rahul@gmail.com");
+		  st.setPassword("rahul123");
+		  st.setGender("male");
+		  st.setCity("odisha");
+		 
+		 
+		 //call the dao layer:
+		 studentdao stdo=new studentdaoimpl();
+		 boolean b= stdo.addstudentdetails(st);//all values goes to interface,then call the method
+		    if(b)
+		    {
+		    	System.out.println("success");
+		    }
+		    else {
+		    	System.out.println("failed");
+		    }
+		    
+		    
+	      
+	    }
+}

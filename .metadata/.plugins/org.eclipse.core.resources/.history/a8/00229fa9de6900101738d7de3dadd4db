@@ -1,0 +1,27 @@
+package in.sp.resources;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+
+@Configuration
+public class javaconfigfile 
+{
+	@Bean(name="hkobj")
+	public HikariDataSource getdata()
+	{
+		HikariConfig config=new HikariConfig();
+		 config.setJdbcUrl("jdbc:mysql://localhost:3306/spring_jdbc");
+		 config.setUsername("root");
+		 config.setPassword("wj28@krhpsalu");
+		 config.setMaximumPoolSize(5);
+		
+		HikariDataSource hkr=new HikariDataSource();
+		return hkr;
+	}
+
+}
+
+ 

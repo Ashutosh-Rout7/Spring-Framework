@@ -1,0 +1,49 @@
+package in.sp.main;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+
+import in.sp.resources.javaconfigfile;
+
+public class App
+{
+    public static void main(String[] args) 
+    {
+    	int item_id=102;
+    	String item_name="lehenga";
+    	int item_price=3000;
+    	
+       ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+       ///get the jdbctemplate object:
+       JdbcTemplate jt=(JdbcTemplate)context.getBean("jtobj");
+    	
+        //insert the values:
+   /*----------------------way 1---------------------------------    
+       String sql_query="insert into items values('"+item_id+"','"+item_name+"','"+item_price+"')";
+       int count=jt.update(sql_query);
+       if(count>0)
+       {
+    	   System.out.println("successfully inserted");
+       } 
+       else
+       {
+    	   System.out.println("failed");
+      }   
+     */
+    	   //----------------------way 2---------------------------------    
+           String sql_query="insert into items values(?,?,?)";
+           int count=jt.update(sql_query,item_id,item_name,item_price);
+           if(count>0)
+           {
+        	   System.out.println("successfully inserted");
+           } 
+           else
+           {
+        	   System.out.println("failed");
+           }   
+      //--------------way 3---------------------------     
+         //int count=jt.update(sql_query,item_id,new Object[] {item_id,item_name,item_price});
+    }
+}
+

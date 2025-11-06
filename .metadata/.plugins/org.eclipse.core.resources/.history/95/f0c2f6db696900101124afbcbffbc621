@@ -1,0 +1,29 @@
+package in.sp.resources;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+@Configuration
+public class javaconfigfile 
+{
+   @Bean
+	public DriverManagerDataSource getdata()
+	{
+	   DriverManagerDataSource dmdt=new DriverManagerDataSource();
+		dmdt.setDriverClassName("com.mysql.cj.jdbc.Driver");
+		dmdt.setUrl("jdbc:mysql://localhost:3306/spring_jdbc");
+		dmdt.setUsername("root");
+		dmdt.setPassword("wj28@krhpsalu");
+		 return dmdt;
+	}
+   
+   @Bean(name="nmdobj")
+   public NamedParameterJdbcTemplate getnamedpara()
+   {
+	   NamedParameterJdbcTemplate nmdp=new NamedParameterJdbcTemplate(getdata());
+	  // jt.setDataSource();   //we sholuld directly provide inside constructor
+	   return nmdp;
+   }
+}

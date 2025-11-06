@@ -1,0 +1,36 @@
+package in.sp.main;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
+import in.sp.beans.employee;
+import in.sp.resources.HibernateUtil;
+
+public class App {
+    public static void main(String[] args) {
+        employee emp = new employee();
+        emp.setEmpid(101);
+        emp.setEmpname("Rahul");
+        emp.setEmpdept("Java Developer");
+        emp.setEmpcity("Odisha");
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = session.beginTransaction();
+
+        try {
+            session.save(emp);
+            tx.commit();
+            System.out.println("✅ Data inserted successfully");
+        }
+        catch (Exception e) 
+        {
+            tx.rollback();
+            System.out.println("❌ Failed: " + e);
+        } 
+        finally 
+        {
+            session.close();
+            HibernateUtil.getSessionFactory().close();
+        }
+    }
+}

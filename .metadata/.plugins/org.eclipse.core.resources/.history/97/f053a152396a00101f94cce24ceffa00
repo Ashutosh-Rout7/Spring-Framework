@@ -1,0 +1,45 @@
+package in.sp.dao;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import in.sp.beans.student;
+
+public class studentdaoimpl implements studentdao
+{
+	
+	
+       private JdbcTemplate jtemp;
+       //we require jdbctemplate class object---->for databse configuration(via setter method)
+	//for setting the values,injecting the jdbctemplate object
+	public void setJtemp(JdbcTemplate jtemp)
+	{
+		this.jtemp = jtemp;
+	}
+
+
+	@Override
+	public boolean addstudentdetailsdao(student std) 
+	{
+		boolean status=false;
+		try {
+		String sql_query="insert into register values(?,?,?,?,?)";
+		int count=jtemp.update(sql_query,std.getName(),std.getEmail(),std.getPassword(),std.getGender(),std.getCity());
+		
+		   if(count>0)
+		   {
+			   status=true;
+		   }
+		   else {
+			   status=false;
+		   }
+		 
+		}
+		catch(Exception e)
+		{
+			status=false;
+			System.out.println(e);
+		}
+		return status;
+	}
+
+}

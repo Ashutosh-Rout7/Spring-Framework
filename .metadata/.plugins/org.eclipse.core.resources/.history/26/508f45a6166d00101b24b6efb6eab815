@@ -1,0 +1,50 @@
+package in.sp.main;
+
+import java.util.List;
+
+import in.sp.entity.student;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
+
+public class App 
+{
+    public static void main( String[] args )
+    {
+    	EntityManagerFactory emf=Persistence.createEntityManagerFactory("biki-persistance");
+    	EntityManager em= emf.createEntityManager();
+    	
+    	try 
+    	{
+    		String jpql_query="update student s set s.marks=:newmarks where s.id=:stdid";
+    		Query query= em.createQuery(jpql_query);
+    		  query.setParameter("newmarks", 66.6);
+    		  query.setParameter("stdid", 102);
+    		 
+    	 int count=query.executeUpdate();
+    	 if(count>0)
+    	 {
+    		 System.out.println("updated");
+    	 }
+    	 else
+    	 {
+    		 System.out.println("failed");
+    	 }
+    	 
+		} 
+    	catch (Exception e) 
+    	{
+			e.printStackTrace();
+			System.out.println("failed");
+		}
+    finally 
+    {
+		emf.close();
+		em.close();
+	}
+    	 
+   
+    }
+}

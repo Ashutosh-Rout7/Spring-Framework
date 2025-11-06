@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;springjdbc2&apos; to &apos;springjdbc2insert&apos;" description="Rename resource &apos;springjdbc2&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/springjdbc2" name="springjdbc2insert" stamp="1753420887726" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;SEPLdemo4springannotation&apos; to &apos;SPELdemo4springannotation&apos;" description="Rename resource &apos;SEPLdemo4springannotation&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/SEPLdemo4springannotation" name="SPELdemo4springannotation" stamp="1753426608523" updateReferences="true"/>
+</session>

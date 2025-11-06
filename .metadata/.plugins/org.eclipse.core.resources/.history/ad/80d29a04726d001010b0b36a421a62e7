@@ -1,0 +1,25 @@
+package in.sp.main;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import in.sp.dao.studentdaoimpl;
+import in.sp.entity.student;
+import in.sp.resources.javaconfigfile;
+
+public class App
+{
+    public static void main(String[] args)
+    {
+    	student std=new student();
+    	 // std.setId(101);
+    	  //std.setName("ramsiya");
+    	 // std.setRollno(023);
+    	  //std.setMarks(569);
+    	
+      ApplicationContext context=new AnnotationConfigApplicationContext(javaconfigfile.class);
+        
+      studentdaoimpl dao=context.getBean(studentdaoimpl.class);
+        dao.searchstudent(101);
+    }
+}

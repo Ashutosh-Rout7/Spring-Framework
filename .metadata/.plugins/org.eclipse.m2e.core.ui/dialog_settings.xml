@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="E:\new-eclipse-projects"/>
+			<item value="E:\eclipse-workspace-morning\springdao2\src\main\java\in\sp\main\App.java"/>
+			<item value="E:\eclipse-workspace-morning\Springdao1\src\main\java\in\sp\main\App.java"/>
+			<item value="E:\eclipse-workspace-morning\Daousingjdbc1\src\in\sp\dao\studentdaoimpl.java"/>
+			<item value="E:\eclipse-workspace-morning\spring-jdbcnamedparam\src\main\java\in\sp\main\App.java"/>
+			<item value="E:\eclipse-workspace-morning\springjdbc3update\src\main\java\in\sp\main\App.java"/>
+			<item value="E:\eclipse-workspace-morning\springjdbc2insert\src\main\java\in\sp\resources\javaconfigfile.java"/>
+			<item value="E:\eclipse-workspace-morning\springjdbc1\src\main\java\in\sp\resources\javaconfigfile.java"/>
+			<item value="E:\eclipse-workspace-morning\aopusingjavaandannotation\src\main\java\in\sp\main\App.java"/>
+			<item value="E:\eclipse-workspace-morning\maven-first-project\src\main\java\in\sp\main\App.java"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="All Catalogs"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+			<item value="in.sp.main"/>
+		</list>
+		<list key="groupId">
+			<item value="in.smartpro"/>
+		</list>
+		<list key="artifactId">
+			<item value="SPRING-DATAJPA2"/>
+			<item value="SPRING-DATAJPA1"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="1.0"/>
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>
